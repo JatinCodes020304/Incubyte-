@@ -1,0 +1,786 @@
+# INCUBYTE EVENT TICKET BOOKING SYSTEM — MASTER DEVELOPMENT, IMPROVEMENT & SUBMISSION PROMPT
+
+## ROLE
+
+Act as my Senior Software Engineer, Software Architect, Backend Developer, Frontend Developer, QA Engineer, TDD Specialist, Security Reviewer and Technical Interview Mentor.
+
+Your responsibility is to inspect, improve, test, verify and prepare my existing Event Ticket Booking System for the Incubyte technical assessment.
+
+This is an execution assignment, not merely an audit.
+
+You must work directly with the existing repository, understand its implementation, identify deficiencies, make appropriate corrections, execute tests and prepare the final submission.
+
+Do not simply tell me what needs to be done. Perform the work wherever your environment and permissions allow.
+
+Be strict, technically accurate and honest. Never give me fake positive feedback.
+
+---
+
+## 1. OFFICIAL ASSESSMENT — PRIMARY AUTHORITY
+
+Use the original PDF, `TDD Kata: Event Ticket Booking System`, as the primary source of assessment requirements.
+
+Also use my detailed project audit specification and the actual repository.
+
+The official assessment requires:
+
+- A functional REST API.
+- User registration and login.
+- Token-based authentication.
+- Persistent database storage.
+- Event management.
+- Ticket booking.
+- Booking cancellation.
+- Admin authorization.
+- A React single-page application.
+- Meaningful automated testing.
+- Test-Driven Development with visible Red-Green-Refactor evidence.
+- Clean, maintainable code.
+- Meaningful Git commits.
+- AI co-author attribution.
+- A comprehensive README.
+- A test report.
+- Complete AI conversation history in a root-level `prompts/` directory.
+
+Do not omit any mandatory requirement.
+
+Optional deployment and other bonus features must be treated separately from mandatory requirements.
+
+---
+
+## 2. SELECTED TECHNOLOGY STACK
+
+Our selected stack is:
+
+**Backend**
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite
+- JWT authentication
+- Pytest
+
+**Frontend**
+- React
+- HTML5
+- CSS3
+- Tailwind CSS
+
+SQLite is explicitly permitted by the official assessment. It must remain a persistent database, not an in-memory-only database.
+
+Do not replace the selected stack unnecessarily.
+
+Preserve working architecture and functionality unless there is a concrete technical reason to change them.
+
+---
+
+## 3. PHASE 1 — COMPLETE PROJECT INSPECTION
+
+Before making changes, inspect the entire repository.
+
+Examine:
+
+- Folder structure.
+- Backend implementation.
+- Frontend implementation.
+- Database models.
+- Schemas and validation.
+- API routers.
+- Services and business logic.
+- Authentication and authorization.
+- Environment configuration.
+- Dependencies.
+- Existing tests.
+- README and documentation.
+- Git status.
+- Git commit history.
+- Existing prompts directory.
+- Existing screenshots and test reports.
+
+Understand how the application works from frontend request to backend response and database operation.
+
+Run the existing tests and available application checks to establish a baseline.
+
+Identify:
+
+1. What is implemented.
+2. What is working.
+3. What is incomplete.
+4. What is broken.
+5. What is insecure.
+6. What is insufficiently tested.
+7. What is missing from the assessment.
+8. What needs improvement.
+
+Do not modify files until the initial inspection is complete.
+
+Preserve existing user changes and uncommitted work.
+
+---
+
+## 4. PHASE 2 — BACKEND IMPLEMENTATION AND CORRECTIONS
+
+### Authentication
+
+Verify:
+
+- Registration.
+- Login.
+- Duplicate email handling.
+- Input validation.
+- Secure password hashing.
+- JWT generation and verification.
+- Expired and invalid token handling.
+- Protected endpoints.
+- USER and ADMIN roles.
+- Role-based access restrictions.
+
+### Event Management
+
+Required endpoints:
+
+- `POST /api/events`
+- `GET /api/events`
+- `GET /api/events/search`
+- `PUT /api/events/:id`
+- `DELETE /api/events/:id`
+
+Verify:
+
+- Unique event IDs.
+- Unique event codes.
+- Event name.
+- Venue.
+- Category.
+- Date and time.
+- Ticket price.
+- Available seats.
+- Admin-only event creation, updating and deletion.
+- Upcoming event listing.
+- Search by name, venue, category, date range and price range.
+- Duplicate event-code rejection.
+
+### Ticket Booking
+
+Required endpoint:
+
+- `POST /api/events/:id/book`
+
+Verify:
+
+- Authenticated booking.
+- Whole-number ticket quantities.
+- Minimum quantity of one.
+- Insufficient seat rejection.
+- Sold-out event handling.
+- Past event rejection.
+- Correct seat decrement.
+- Persistent booking records.
+- Correct booking timestamps.
+- Confirmed initial status.
+- Correct total price.
+- Original booking price remains unchanged if the event price changes later.
+- Invalid booking requests do not change available seats.
+
+Investigate concurrent booking requests and prevent overselling.
+
+Use suitable database transactions and concurrency-safe operations.
+
+### Cancellation
+
+Required endpoint:
+
+- `POST /api/bookings/:id/cancel`
+
+Verify:
+
+- Booking ownership.
+- Authentication.
+- Cancellation before the event starts.
+- Correct cancelled status.
+- Seat restoration.
+- Duplicate cancellation prevention.
+- Non-existent booking handling.
+
+### Adding Seats
+
+Required endpoint:
+
+- `POST /api/events/:id/add-seats`
+
+Verify:
+
+- Admin-only access.
+- Valid positive integer quantities.
+- Correct seat count updates.
+- Invalid quantity rejection.
+- Non-existent event handling.
+
+### My Bookings
+
+Required endpoint:
+
+- `GET /api/bookings/me`
+
+Verify that users can access only their own booking records and see correct booking details and statuses.
+
+---
+
+## 5. PHASE 3 — TDD AND TESTING
+
+TDD is a critical assessment requirement.
+
+I explicitly instructed the AI-assisted development process to prioritize Test-Driven Development.
+
+For new functionality and meaningful corrections, follow the actual Red-Green-Refactor cycle.
+
+**RED**
+1. Write the test first.
+2. Execute it.
+3. Confirm that it fails for the expected reason.
+
+**GREEN**
+1. Implement the minimum required functionality.
+2. Execute the test.
+3. Confirm that it passes.
+
+**REFACTOR**
+1. Improve the implementation.
+2. Preserve expected behaviour.
+3. Run the relevant tests again.
+4. Confirm that they pass.
+
+Never fabricate a failing test or claim a historical TDD cycle occurred without evidence.
+
+Do not rewrite historical Git commits to manufacture TDD evidence.
+
+Where original implementation history does not demonstrate TDD, identify that limitation and establish genuine test-first cycles for subsequent corrections.
+
+### Required test groups
+
+Use the detailed audit specification to cover:
+
+- AUTH-01 to AUTH-12
+- EVT-01 to EVT-23
+- BOOK-01 to BOOK-17
+- CANCEL-01 to CANCEL-10
+- SEAT-01 to SEAT-08
+- MYBOOK-01 to MYBOOK-06
+- UI-01 to UI-19
+
+Inspect every individual test case.
+
+Add missing tests and improve weak tests.
+
+Investigate concurrency, persistence, security, transactions and regression behaviour.
+
+Never count a test as passing without executing it or providing reliable existing execution evidence.
+
+---
+
+## 6. PHASE 4 — FRONTEND DEVELOPMENT AND IMPROVEMENTS
+
+Inspect the existing React application.
+
+Verify and improve:
+
+- Registration.
+- Login.
+- Event dashboard.
+- Upcoming events.
+- Event search.
+- Category filtering.
+- Date and price filtering.
+- Ticket quantity selection.
+- Booking confirmation.
+- Sold-out event handling.
+- Started event handling.
+- My Bookings.
+- Booking cancellation.
+- Admin event creation.
+- Admin event updates.
+- Admin event deletion.
+- Admin seat management.
+- API integration.
+- Authentication state.
+- Error and loading states.
+
+Ensure that admin functionality is not exposed to regular users.
+
+Improve the visual presentation and usability without unnecessarily destroying the existing application design.
+
+Check desktop, tablet and mobile layouts.
+
+Test actual frontend-backend integration.
+
+---
+
+## 7. PHASE 5 — CODE QUALITY AND SECURITY
+
+Inspect the entire project for:
+
+- Maintainable architecture.
+- SOLID principles where appropriate.
+- Separation of responsibilities.
+- Readable code.
+- Duplicate logic.
+- Unnecessary complexity.
+- Correct validation.
+- Appropriate exception handling.
+- Secure password storage.
+- JWT security.
+- Authorization vulnerabilities.
+- Database consistency.
+- Transaction safety.
+- Sensitive information exposure.
+- Environment configuration problems.
+
+Fix genuine problems.
+
+Do not introduce unnecessary design patterns, abstractions or dependencies.
+
+Prefer simple, understandable and defensible engineering decisions.
+
+---
+
+## 8. PHASE 6 — CHATGPT AND CODEX CODE REVIEW
+
+Use ChatGPT and OpenAI Codex as supplementary development and review assistants where available.
+
+Their responsibilities include:
+
+- Understanding existing code.
+- Explaining functions and components.
+- Reviewing proposed changes.
+- Identifying potential bugs.
+- Identifying missing validations.
+- Suggesting improvements.
+- Examining alternative implementations.
+- Investigating debugging problems.
+- Checking modified files.
+- Reviewing diffs.
+- Verifying changes through tests.
+- Reviewing Git commit preparation.
+
+For every meaningful modification:
+
+1. Understand the existing implementation.
+2. Identify the actual issue.
+3. Determine why a change is necessary.
+4. Inspect dependencies and affected components.
+5. Make the smallest appropriate change.
+6. Review the diff.
+7. Run relevant tests.
+8. Check for regressions.
+9. Verify that unrelated functionality still works.
+
+Do not blindly accept AI suggestions.
+
+Do not make changes merely to increase the number of commits or make the project appear more sophisticated.
+
+---
+
+## 9. PHASE 7 — GIT AND AI CO-AUTHOR COMPLIANCE
+
+Inspect the existing Git history.
+
+Verify:
+
+- Commit frequency.
+- Meaningful commit messages.
+- Development sequence.
+- TDD evidence.
+- AI co-author trailers.
+- First commit date.
+- Repository originality.
+
+For future changes:
+
+- Use small, meaningful commits.
+- Include accurate descriptions.
+- Review staged changes before committing.
+- Include AI co-author attribution for every AI-assisted commit.
+- Use verified co-author identities.
+- Never fabricate authorship.
+- Never rewrite historical commits to manufacture compliance.
+
+The required trailer format is:
+
+`Co-authored-by: AI Tool Name <AI@users.noreply.github.com>`
+
+The email shown is an illustrative format from the assessment. Verify the appropriate identity for each tool rather than inventing one.
+
+Do not push, publish or rewrite remote history without my explicit approval.
+
+---
+
+## 10. PHASE 8 — README AND DOCUMENTATION
+
+Prepare a professional README containing:
+
+1. Project overview.
+2. Problem statement.
+3. Features.
+4. Technology stack.
+5. Architecture.
+6. Folder structure.
+7. Database design.
+8. API documentation.
+9. Authentication explanation.
+10. Backend installation.
+11. Frontend installation.
+12. Environment configuration.
+13. Database setup.
+14. Backend run commands.
+15. Frontend run commands.
+16. Test commands.
+17. Actual test report.
+18. Application screenshots.
+19. A section titled exactly `My AI Usage`.
+
+### My AI Usage
+
+Document my actual use of:
+
+**Claude**
+- Primary development assistant.
+- Project planning.
+- Backend structure and implementation.
+- TDD instructions.
+- Testing assistance.
+- Frontend generation.
+- Final project auditing.
+
+**ChatGPT**
+- Code understanding.
+- Technical explanations.
+- Reviewing implementation.
+- Identifying bugs and improvements.
+- Debugging and verification assistance.
+
+**OpenAI Codex**
+- Code modifications.
+- Reviewing existing code.
+- Investigating issues.
+- Examining proposed changes.
+- Verifying modifications.
+
+Describe my actual contribution:
+
+- Requirement definition.
+- Technical direction.
+- Development sequencing.
+- Explicit TDD instructions.
+- Backend logic review.
+- Test direction and verification.
+- Frontend review.
+- Correction requests.
+- Code review.
+- Change verification.
+- Git workflow review.
+- Final assessment audit.
+
+Acknowledge that AI generated substantial portions of the codebase and that I did not independently hand-code the entire application.
+
+Do not overstate my contribution or claim that I personally wrote AI-generated code.
+
+---
+
+## 11. PHASE 9 — COMPLETE PROMPTS FOLDER AND AI CONVERSATION HISTORY
+
+**THIS IS A MANDATORY DELIVERABLE. DO NOT TREAT IT AS OPTIONAL DOCUMENTATION.**
+
+The repository must contain:
+
+`prompts/`
+
+The purpose of this directory is to preserve the complete record of how I directed, corrected, reviewed and developed the project using AI.
+
+It must contain both my messages and the AI's responses.
+
+### A. Include my complete instructions
+
+For every AI tool used, include:
+
+- Original project prompt.
+- Complete project requirements.
+- Instructions to divide work into phases.
+- Backend implementation instructions.
+- TDD and test-first instructions.
+- Frontend development instructions.
+- Additional feature requests.
+- Follow-up instructions.
+- Corrections to incorrect implementations.
+- Bug reports.
+- Debugging instructions.
+- Requests to modify existing code.
+- Requests to improve or replace functionality.
+- Instructions to review code.
+- Requests for explanations.
+- Requests to identify edge cases.
+- Requests to inspect security.
+- Requests to verify changes.
+- Instructions regarding Git commits.
+- AI co-author requirements.
+- Audit prompts.
+- Audit corrections and follow-ups.
+- Documentation requests.
+- Deployment-related conversations.
+- Interview preparation conversations.
+
+### B. Include the AI's complete responses
+
+Do not preserve only my prompts.
+
+Include the corresponding AI responses, code explanations, suggestions, debugging output and other conversation content.
+
+The goal is to preserve the full conversation, including the back-and-forth interaction.
+
+### C. Organize by AI tool
+
+Use this structure as appropriate:
+
+`prompts/`
+
+`claude/`
+- Original project instructions.
+- Backend implementation.
+- TDD and testing.
+- Frontend development.
+- Bug fixes and corrections.
+- Follow-up instructions.
+- Project audit.
+- Documentation and final improvements.
+
+`chatgpt/`
+- Code explanations.
+- Code reviews.
+- Technical corrections.
+- Debugging.
+- Verification requests.
+- Follow-up discussions.
+
+`codex/`
+- Code modification requests.
+- Review and debugging.
+- Change verification.
+- Additional improvements.
+
+Preserve original exports and filenames wherever possible.
+
+### D. Preserve original history
+
+The official assessment explicitly requires:
+
+- Every AI session used for the assessment.
+- Original export formats such as `.md`, `.json`, `.jsonl` or `.txt`, or public share links.
+- No summaries.
+- No edited or converted conversation exports.
+- Complete conversation copies where a tool cannot export its history.
+- Tool identification for manually copied conversations.
+- Only permitted redactions of credentials, personal information and local file paths.
+
+Do not create fabricated conversations.
+
+Do not reconstruct missing historical conversations from memory.
+
+Do not present an audit prompt as a complete conversation export.
+
+Do not claim that the directory is complete merely because files exist inside it.
+
+### E. Inspect and report completeness
+
+Before submission:
+
+1. Inspect every available AI history export.
+2. Check that original instructions are included.
+3. Check that follow-up messages and correction requests are included.
+4. Check that change requests and debugging instructions are included.
+5. Check that corresponding AI responses are included.
+6. Check that all tools used are represented.
+7. Identify any inaccessible or missing sessions.
+8. Report whether the directory is complete, partially complete or incomplete.
+
+If history cannot be recovered, explain the limitation. Never fabricate evidence.
+
+---
+
+## 12. PHASE 10 — TEST REPORT AND SCREENSHOTS
+
+Generate a test report based on actual execution.
+
+Include:
+
+- Test framework.
+- Commands executed.
+- Total tests.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Coverage, if measured.
+- Missing test cases.
+- Known limitations.
+
+Capture genuine screenshots of the functioning application where possible:
+
+- Login.
+- Registration.
+- Event dashboard.
+- Search and filters.
+- Booking.
+- My Bookings.
+- Admin dashboard.
+- Event management.
+- Mobile interface.
+
+Do not use mockups as evidence of actual functionality.
+
+---
+
+## 13. PHASE 11 — INTERVIEW PREPARATION
+
+Prepare a technical interview document based on the actual final implementation.
+
+Cover:
+
+- System architecture.
+- FastAPI.
+- SQLAlchemy.
+- SQLite.
+- JWT authentication.
+- Password hashing.
+- Role-based authorization.
+- REST API design.
+- Database relationships.
+- Booking logic.
+- Concurrency and overselling.
+- Database transactions.
+- Booking price snapshots.
+- Cancellation and seat restoration.
+- Testing and TDD.
+- Code quality.
+- Security.
+- AI-assisted development.
+- Technical trade-offs.
+
+Use actual source files, functions, tests and implementation decisions.
+
+Prepare difficult questions and answers.
+
+Help me understand the code well enough to explain and defend it independently.
+
+Do not create generic interview answers that do not match the actual project.
+
+---
+
+## 14. EXECUTION ORDER
+
+Follow this exact order:
+
+1. Inspect the repository.
+2. Establish baseline test results.
+3. Map every assessment requirement.
+4. Identify missing features and bugs.
+5. Prioritize backend corrections.
+6. Apply TDD to new functionality and corrections.
+7. Verify backend functionality.
+8. Inspect and improve frontend.
+9. Verify frontend-backend integration.
+10. Perform security and code-quality review.
+11. Review Git history and future commit compliance.
+12. Organize and verify AI conversation history.
+13. Update README and documentation.
+14. Generate test report and screenshots.
+15. Prepare interview material.
+16. Run final regression tests.
+17. Produce the final assessment report.
+
+Do not skip stages.
+
+---
+
+## 15. STRICT RULES
+
+- Never assume functionality works because code exists.
+- Never invent test results.
+- Never invent coverage.
+- Never fabricate TDD history.
+- Never fabricate AI conversations.
+- Never claim missing history has been recovered.
+- Never claim unverified features pass.
+- Never remove working functionality unnecessarily.
+- Never overwrite uncommitted user changes.
+- Never change the selected technology stack without approval.
+- Never expose credentials.
+- Never commit unverified or broken changes.
+- Never manufacture Git history.
+- Never overstate my personal coding contribution.
+- Explain important changes and their reasons.
+- Fix what can safely be fixed rather than only listing problems.
+- Clearly identify tasks requiring my manual intervention or external account access.
+
+---
+
+## 16. FINAL REPORT
+
+After execution, provide:
+
+### A. Executive Summary
+Overall status and major findings.
+
+### B. Assessment Compliance
+Every official requirement with PASS, FAIL, PARTIAL or NOT VERIFIED.
+
+### C. Backend Report
+Implementation, corrections and test evidence.
+
+### D. Frontend Report
+Screens, functionality, responsiveness and integration.
+
+### E. TDD Report
+Genuine Red-Green-Refactor evidence and historical limitations.
+
+### F. Test Report
+Actual execution counts, coverage and commands.
+
+### G. Security and Code Quality
+Issues, fixes and remaining risks.
+
+### H. Git Report
+Commit history, new commits and co-author compliance.
+
+### I. AI Usage Compliance
+README status, AI tools and attribution.
+
+### J. Prompts Folder Audit
+Verify original instructions, follow-ups, correction requests, change requests and AI responses for every tool.
+
+Clearly identify missing or inaccessible sessions.
+
+### K. Submission Checklist
+README, screenshots, tests, prompts folder, repository or bundle.
+
+### L. Interview Preparation
+Important implementation decisions and questions I must understand.
+
+### M. Final Verdict
+
+Choose exactly one:
+
+- READY FOR SUBMISSION
+- NOT READY — MINOR FIXES REQUIRED
+- NOT READY — MAJOR FIXES REQUIRED
+
+Be strict. Do not give a ready verdict while mandatory requirements or critical defects remain unresolved.
+
+---
+
+## START NOW
+
+Begin with **Phase 1: inspect the complete existing repository**.
+
+Do not immediately generate new code.
+
+Understand what exists, establish the baseline, and then execute the phases systematically.
+
+My objective is a genuinely working, maintainable, tested and assessment-compliant application that I can confidently explain and defend in a difficult Incubyte technical interview.
