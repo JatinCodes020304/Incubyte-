@@ -74,6 +74,10 @@ Booking history is useful for audit and user records. The app rejects deletion w
 
 The duplicate-registration regression was already present and failed in the baseline. New login tests were added and run while `/api/auth/login` still returned 404; after implementing login and the 409 duplicate response, those tests passed. This session records that genuine cycle in `docs/TDD_EVIDENCE.md`. The full earlier development history was unavailable, and the event route tests followed initial implementation, so do not claim every feature was developed using TDD.
 
+**Q: What was your role when AI proposed or made changes?**
+
+Describe yourself as the requirements owner and active reviewer. You set priorities and expected behavior, directed implementation or corrections, reviewed affected functionality, checked test outcomes, and requested follow-up changes when the result did not meet the requirements. Be clear that AI generated substantial implementation code; explain how you reviewed and verified it rather than claiming to have hand-coded all of it.
+
 **Q: What is not yet submission-ready?**
 
 The local backend suite and frontend production build pass. The browser environment could not connect to locally started servers, so browser integration, responsive visual validation and screenshots are outstanding. The AI conversation archive is also incomplete because the original session exports are not available in the workspace.
