@@ -147,7 +147,3 @@ Prior Claude and ChatGPT conversation exports were not available in this workspa
 - This is an assessment application, not a production-hardened service. Rate limiting, email verification, password reset, structured audit logs, schema migrations, and deployment hardening are not implemented.
 - SQLite's conditional inventory update prevents a request from decrementing seats below zero. Production-grade high-contention behavior still needs load testing against the intended SQLite deployment and transaction settings.
 - Direct browser integration, responsive browser review, screenshots, UI test coverage, and the complete AI conversation archive remain outstanding until verified or supplied. Backend API behavior is verified through the API tests, including a concurrent booking test.
-
-## Interview preparation
-
-See [`docs/INTERVIEW_PREP.md`](docs/INTERVIEW_PREP.md) for implementation-specific questions and answers grounded in the actual modules and tests.
