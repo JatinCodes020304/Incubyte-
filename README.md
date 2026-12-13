@@ -83,6 +83,16 @@ With the backend environment configured, run this once from `backend`. The passw
 ..\.venv\Scripts\python.exe scripts/create_admin.py
 ```
 
+### Sign-in and `401 Unauthorized`
+
+There are no built-in demo credentials. Create a regular user with **Create an account** in the frontend (or `POST /api/auth/register`), then sign in with that same email and password. To create an administrator, run the script above and sign in with the email and password entered there; regular users and administrators use the same sign-in form. The account role controls access to administrator features.
+
+If sign-in returns `401 Unauthorized`, check that the account has been registered or created as an administrator and that the email and password match. If you changed `DATABASE_URL`, make sure the API and `scripts/create_admin.py` use the same database. For Command Prompt, from the `backend` folder, the administrator command is:
+
+```bat
+..\.venv\Scripts\python.exe scripts\create_admin.py
+```
+
 ### 3. Frontend setup
 
 In a second shell:
